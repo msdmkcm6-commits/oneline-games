@@ -1,0 +1,122 @@
+{
+  "_doc": "커피값 시안 대본(공식 v2: 훅→오픈루프→근거→반전→두 선택지+예고→루프). tts는 Typecast에 넣을 글(숫자 한글), sub는 자막(아라비아 숫자). 문장 사이는 Typecast에서 쉼이 생기도록 문장마다 줄 바꿈.",
+  "tail": 0.8,
+  "sentences": [
+    {
+      "scene": 0,
+      "tts": "커피값, 일 년이면 백육십사만 원이에요.",
+      "sub": "커피값, 1년이면 164만 원"
+    },
+    {
+      "tts": "근데 진짜 무서운 건 따로 있어요.",
+      "sub": "근데 진짜 무서운 건 따로 있어요"
+    },
+    {
+      "scene": 1,
+      "tts": "하루 사천오백 원씩, 삼백육십오 일.",
+      "sub": "하루 4,500원씩 365일"
+    },
+    {
+      "tts": "정확히 백육십사만 이천오백 원이에요.",
+      "sub": "정확히 164만 2,500원"
+    },
+    {
+      "scene": 2,
+      "tts": "제주도 왕복 비행기를 열 번 타는 돈이에요.",
+      "sub": "제주 왕복 비행기 10번 값"
+    },
+    {
+      "scene": 3,
+      "tts": "더 무서운 건, 십 년이면 천육백사십이만 원.",
+      "sub": "10년이면 1,642만 원"
+    },
+    {
+      "tts": "경차 한 대 값이 컵에 담겨 사라져요.",
+      "sub": "경차 한 대 값이 컵 속으로"
+    },
+    {
+      "scene": 4,
+      "tts": "너라면 커피? 여행?",
+      "sub": "너라면 커피? 여행?"
+    },
+    {
+      "tts": "내일은 배달비 일 년이에요!",
+      "sub": "내일은 배달비 1년!"
+    }
+  ],
+  "base": {
+    "palette": {
+      "ink": "#1E2333",
+      "accent": "#FF4B3E",
+      "accent2": "#FFD23F",
+      "light": "#FFF6E6",
+      "whip": [
+        "#2F6BFF",
+        "#3CCF9B",
+        "#FF4B3E"
+      ]
+    },
+    "audio": {
+      "narr": "audio/narr.mp3",
+      "bgm": "audio/bgm.mp3",
+      "bgmVolume": 0.16,
+      "duckTo": 0.05,
+      "sfxVolume": 1
+    },
+    "scenes": [
+      {
+        "type": "hook",
+        "img": "img/01-hook.png",
+        "big": "164만원",
+        "tag": "매일 커피, 1년이면?!",
+        "burst": "coin"
+      },
+      {
+        "type": "count",
+        "img": "img/02-repeat.png",
+        "prefix": "4,500원 ×",
+        "from": 1,
+        "to": 365,
+        "unit": "일",
+        "per": 4500,
+        "resultUnit": "원",
+        "countDur": 2.4
+      },
+      {
+        "type": "compare",
+        "img": "img/03-compare.png",
+        "title": "제주 왕복",
+        "bigPrefix": "약 ",
+        "n": 10,
+        "bigUnit": "번",
+        "icon": "plane",
+        "note": "*왕복 항공권 16만 원 가정"
+      },
+      {
+        "type": "hook",
+        "img": "img/05-reversal.png",
+        "big": "1,642만원",
+        "tag": "10년이면?!",
+        "burst": "coin",
+        "burstN": 40,
+        "_fallback": "05 이미지가 없으면 img/01-hook.png + zoomFrom 1.7, zoomTo 1.35, panX 220"
+      },
+      {
+        "type": "question",
+        "img": "img/04-loop.png",
+        "line1": "하루 4,500원,",
+        "line2": "어디에 쓸래?",
+        "a": "커피",
+        "b": "여행"
+      },
+      {
+        "type": "hook",
+        "img": "img/01-hook.png",
+        "big": "164만원",
+        "tag": "매일 커피, 1년이면?!",
+        "burst": "coin",
+        "loop": true
+      }
+    ]
+  }
+}

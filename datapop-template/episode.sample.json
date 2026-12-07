@@ -1,0 +1,20 @@
+{
+  "_doc": "샘플(커피값). 시간 단위는 초. 장면은 순서대로 이어지며 start가 다음 장면 시작. 첫 화면 큰 글자는 5자 이내.",
+  "duration": 16,
+  "palette": {"ink": "#1E2333", "accent": "#FF4B3E", "accent2": "#FFD23F", "light": "#FFF6E6", "whip": ["#2F6BFF", "#3CCF9B", "#FF4B3E"]},
+  "audio": {"narr": "audio/narr.mp3", "bgm": "", "bgmVolume": 0.18, "duckTo": 0.06},
+  "scenes": [
+    {"type": "hook", "start": 0, "img": "img/01-hook.png", "big": "164만원!", "tag": "매일 커피, 1년이면?!", "burst": "coin", "artY": 0},
+    {"type": "count", "start": 2.2, "img": "img/02-repeat.png", "prefix": "4,500원 ×", "from": 1, "to": 365, "unit": "일", "per": 4500, "resultUnit": "원", "countDur": 2.6},
+    {"type": "compare", "start": 6.5, "img": "img/03-compare.png", "title": "제주 왕복", "bigPrefix": "약 ", "n": 10, "bigUnit": "번", "icon": "plane", "note": "*항공권 편도 8만 원(왕복 16만 원) 가정"},
+    {"type": "question", "start": 11.5, "img": "img/04-loop.png", "line1": "하루 4,500원,", "line2": "어디에 쓸래?", "a": "커피", "b": "여행"},
+    {"type": "hook", "start": 15.2, "img": "img/01-hook.png", "big": "164만원!", "tag": "매일 커피, 1년이면?!", "burst": "coin", "artY": 0, "loop": true}
+  ],
+  "subs": [
+    [0, 2.2, "커피 한 잔, 매일 마시면?"],
+    [2.2, 6.5, "하루 4,500원 × 365일"],
+    [6.5, 11.5, "1년이면 제주 왕복 약 10번 값"],
+    [11.5, 15.2, "당신이라면 어디에 쓸래요?"],
+    [15.2, 16, "커피 한 잔, 매일 마시면?"]
+  ]
+}
