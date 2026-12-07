@@ -234,7 +234,7 @@ const Compare: React.FC<{s: Scene; dur: number}> = ({s}) => {
   const f = useCurrentFrame();
   const N = Math.min(10, s.n);
   const k = Math.min(s.n, Math.max(0, Math.floor((f - 22) / 4) + 1) * Math.max(1, Math.round(s.n / N)));
-  const big = `${s.bigPrefix || ''}${f >= 22 + (N - 1) * 4 ? fmt(s.n) : fmt(Math.min(k, s.n))}${s.bigUnit || ''}`;
+  const big = `${s.bigPrefix || ''}${f < 22 ? '?' : f >= 22 + (N - 1) * 4 ? fmt(s.n) : fmt(Math.min(Math.max(1, k), s.n))}${s.bigUnit || ''}`;
   return (
     <AbsoluteFill>
       <Art src={s.img} dur={120} from={1.3} to={1.06} />
