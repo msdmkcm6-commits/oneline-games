@@ -76,7 +76,7 @@
       {
         "type": "units",
         "img": "img/v6-02-grid.png",
-        "imgOpacity": 0.12,
+        "imgOpacity": 0,
         "head": "365잔",
         "sub": "하루 1잔 × 365일",
         "n": 365,
@@ -88,7 +88,7 @@
       {
         "type": "units",
         "img": "img/v6-02-grid.png",
-        "imgOpacity": 0.15,
+        "imgOpacity": 0,
         "head": "164만 2,500원",
         "sub": "4,500원 × 365",
         "n": 365,
@@ -114,8 +114,9 @@
         "tag": "10년이면 경차 1대 값",
         "burst": "coin",
         "burstN": 10,
-        "zoomFrom": 1.2,
-        "zoomTo": 1.1
+        "zoomFrom": 0.8,
+        "zoomTo": 0.78,
+        "artY": 120
       },
       {
         "type": "question",
@@ -123,7 +124,11 @@
         "line1": "하루 4,500원,",
         "line2": "어디에 쓸래?",
         "a": "커피",
-        "b": "여행"
+        "b": "여행",
+        "btnY": 1340,
+        "zoomFrom": 0.95,
+        "zoomTo": 0.92,
+        "artY": -60
       },
       {
         "type": "hook",

@@ -58,7 +58,8 @@ const Art: React.FC<{src: string; dur: number; from?: number; to?: number; panX?
   const x = interpolate(f, [0, dur], [panX, 0], {...clamp, easing: Easing.inOut(Easing.cubic)});
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${x}px,${y}px) scale(${s})`}} />
+      {Math.min(from, to) < 1.02 ? <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.6)', filter: 'blur(40px)'}} /> : null}
+      <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${x}px,${y}px) scale(${s})`}} />
     </AbsoluteFill>
   );
 };
@@ -289,14 +290,14 @@ const Question: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
     const on = sel === i;
     const press = on ? interpolate(f - (i ? tB : tA), [0, 3, 8], [1, 0.9, 1.06], clamp) : 1;
     return (
-      <div style={{position: 'absolute', left: 120 + i * 440, top: 1150, width: 400, height: 220, borderRadius: 40, background: on ? col : '#fff', border: `8px solid ${pal.ink}`, boxShadow: `14px 14px 0 ${pal.ink}`, transform: `translateY(${(1 - p) * 400}px) scale(${press})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, fontWeight: 700, fontSize: fit(label, 64, 340), color: pal.ink}}>{label}</div>
+      <div style={{position: 'absolute', left: 120 + i * 440, top: s.btnY ?? 1150, width: 400, height: 220, borderRadius: 40, background: on ? col : '#fff', border: `8px solid ${pal.ink}`, boxShadow: `14px 14px 0 ${pal.ink}`, transform: `translateY(${(1 - p) * 400}px) scale(${press})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, fontWeight: 700, fontSize: fit(label, 64, 340), color: pal.ink}}>{label}</div>
     );
   };
   const cx = interpolate(f, [20, tA, tA + 10, tB], [900, 320, 320, 760], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const cy = interpolate(f, [20, tA], [1700, 1260], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const cy = interpolate(f, [20, tA], [1700, (s.btnY ?? 1150) + 110], {...clamp, easing: Easing.inOut(Easing.cubic)});
   return (
     <AbsoluteFill>
-      <Art src={s.img} dur={dur} from={1.12} to={1.04} />
+      <Art src={s.img} dur={dur} from={s.zoomFrom || 1.12} to={s.zoomTo || 1.04} y={s.artY || 0} />
       <AbsoluteFill style={{background: 'rgba(255,246,230,.3)'}} />
       <Pop at={2} style={{left: 0, width: 1080, top: 320, display: 'flex', justifyContent: 'center'}}><Sticker text={s.line1} size={fit(s.line1, 100)} color="#fff" stroke={12} /></Pop>
       <Pop at={8} style={{left: 0, width: 1080, top: 460, display: 'flex', justifyContent: 'center'}}><Sticker text={s.line2} size={fit(s.line2, 130)} color={pal.accent} /></Pop>
