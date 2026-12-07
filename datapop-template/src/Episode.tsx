@@ -52,14 +52,15 @@ const Shake: React.FC<{at: number; amp?: number; len?: number; children: React.R
   return <AbsoluteFill style={{transform: `translate(${k * (random('sx' + f) - 0.5) * 2}px,${k * (random('sy' + f) - 0.5) * 2}px)`}}>{children}</AbsoluteFill>;
 };
 
-const Art: React.FC<{src: string; dur: number; from?: number; to?: number; panX?: number; y?: number}> = ({src, dur, from = 1.2, to = 1.06, panX = 0, y = 0}) => {
+const Art: React.FC<{src: string; dur: number; from?: number; to?: number; panX?: number; y?: number; fill?: string}> = ({src, dur, from = 1.2, to = 1.06, panX = 0, y = 0, fill = '#EEF4FC'}) => {
+  const shrink = Math.min(from, to) < 1.02;
   const f = useCurrentFrame();
   const s = interpolate(f, [0, dur], [from, to], {...clamp, easing: Easing.out(Easing.cubic)});
   const x = interpolate(f, [0, dur], [panX, 0], {...clamp, easing: Easing.inOut(Easing.cubic)});
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      {Math.min(from, to) < 1.02 ? <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.6)', filter: 'blur(40px)'}} /> : null}
-      <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${x}px,${y}px) scale(${s})`}} />
+      {shrink ? <AbsoluteFill style={{background: fill}} /> : null}
+      <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${x}px,${y}px) scale(${s})`, ...(shrink ? {WebkitMaskImage: 'linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent)', WebkitMaskComposite: 'source-in', maskComposite: 'intersect'} : {})}} />
     </AbsoluteFill>
   );
 };
@@ -170,7 +171,7 @@ const Hook: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
   return (
     <AbsoluteFill>
       <Shake at={2} amp={30}>
-        <Art src={s.img} dur={dur} from={s.zoomFrom || 1.25} to={s.zoomTo || 1.08} panX={s.panX || 0} y={s.artY || 0} />
+        <Art src={s.img} dur={dur} from={s.zoomFrom || 1.25} to={s.zoomTo || 1.08} panX={s.panX || 0} y={s.artY || 0} fill={s.artBg} />
         <Burst at={-6} n={s.burstN || 26} ox={540} oy={1150} seed={'h' + s.start} kind={s.burst || 'coin'} />
       </Shake>
       <Slam at={-14} style={{left: 0, width: 1080, top: 380, display: 'flex', justifyContent: 'center'}}>
@@ -297,7 +298,7 @@ const Question: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
   const cy = interpolate(f, [20, tA], [1700, (s.btnY ?? 1150) + 110], {...clamp, easing: Easing.inOut(Easing.cubic)});
   return (
     <AbsoluteFill>
-      <Art src={s.img} dur={dur} from={s.zoomFrom || 1.12} to={s.zoomTo || 1.04} y={s.artY || 0} />
+      <Art src={s.img} dur={dur} from={s.zoomFrom || 1.12} to={s.zoomTo || 1.04} y={s.artY || 0} fill={s.artBg} />
       <AbsoluteFill style={{background: 'rgba(255,246,230,.3)'}} />
       <Pop at={2} style={{left: 0, width: 1080, top: 320, display: 'flex', justifyContent: 'center'}}><Sticker text={s.line1} size={fit(s.line1, 100)} color="#fff" stroke={12} /></Pop>
       <Pop at={8} style={{left: 0, width: 1080, top: 460, display: 'flex', justifyContent: 'center'}}><Sticker text={s.line2} size={fit(s.line2, 130)} color={pal.accent} /></Pop>
