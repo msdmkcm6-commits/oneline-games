@@ -180,7 +180,7 @@ const Count: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
   const pal = React.useContext(P);
   const f = useCurrentFrame();
   const c0 = 12, c1 = c0 + Math.round((s.countDur || 2.6) * FPS);
-  const v = interpolate(f, [c0, c1], [s.from, s.to], {...clamp, easing: Easing.in(Easing.quad)});
+  const v = Math.round(interpolate(f, [c0, c1], [s.from, s.to], {...clamp, easing: Easing.in(Easing.quad)}));
   const done = f >= c1;
   const land = spring({frame: f - c1, fps: FPS, config: {damping: 8, stiffness: 200}});
   const bump = interpolate(land, [0, 0.5, 1], [1, 1.25, 1]);

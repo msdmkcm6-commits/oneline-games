@@ -3,10 +3,11 @@
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition, renderStill} from '@remotion/renderer';
 import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
 const exe = process.env.REMOTION_CHROME || (fs.existsSync('/opt/pw-browsers') ? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell' : undefined);
 const [, , propsPath, out, frames] = process.argv;
 const inputProps = JSON.parse(fs.readFileSync(propsPath, 'utf8'));
-const serveUrl = await bundle({entryPoint: new URL('./src/index.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), publicDir: new URL('./public', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')});
+const serveUrl = await bundle({entryPoint: fileURLToPath(new URL('./src/index.ts', import.meta.url)), publicDir: fileURLToPath(new URL('./public', import.meta.url))});
 const composition = await selectComposition({serveUrl, id: 'Episode', inputProps, browserExecutable: exe});
 if (out === 'stills') {
   fs.mkdirSync('stills', {recursive: true});
