@@ -65,6 +65,10 @@ const Particle: React.FC<{kind: string; size: number; i: number}> = ({kind, size
     return <svg width={size} height={size} viewBox="0 0 100 100"><path d="M50 4 L62 38 L98 40 L70 62 L80 96 L50 76 L20 96 L30 62 L2 40 L38 38Z" fill={i % 2 ? pal.accent2 : '#fff'} stroke={pal.ink} strokeWidth="7" strokeLinejoin="round" /></svg>;
   if (kind === 'dot')
     return <svg width={size} height={size} viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill={i % 2 ? pal.accent : pal.accent2} stroke={pal.ink} strokeWidth="8" /></svg>;
+  if (kind === 'leaf')
+    return <svg width={size} height={size} viewBox="0 0 100 100"><path d="M10 90 Q10 20 90 10 Q85 85 10 90Z" fill={i % 2 ? '#5DBB63' : '#8FD46B'} stroke={pal.ink} strokeWidth="7" strokeLinejoin="round" /><path d="M14 86 Q45 50 80 18" fill="none" stroke={pal.ink} strokeWidth="5" strokeLinecap="round" /></svg>;
+  if (kind === 'drop')
+    return <svg width={size} height={size} viewBox="0 0 100 100"><path d="M50 6 Q86 52 80 68 A31 31 0 0 1 20 68 Q14 52 50 6Z" fill={i % 2 ? '#7CC4FF' : '#BFE3FF'} stroke={pal.ink} strokeWidth="7" strokeLinejoin="round" /><ellipse cx="38" cy="62" rx="7" ry="11" fill="#fff" /></svg>;
   // coin
   return (
     <svg width={size} height={size} viewBox="0 0 100 100">
@@ -191,7 +195,7 @@ const Count: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
       <Art src={s.img} dur={dur} from={1.16} to={1.08} panX={-40} />
       {new Array(12).fill(0).map((_, i) => {
         const t = (f - (10 + i * 6)) / FPS;
-        if (t < 0 || t > 1.4 || f > c1) return null;
+        if (!s.cards || t < 0 || t > 1.4 || f > c1) return null;
         return (
           <div key={i} style={{position: 'absolute', left: 900 - t * 1500 + random('cx' + i) * 200, top: 760 + random('cy' + i) * 500 - t * 200, width: 150, height: 170, background: '#fff', border: `7px solid ${pal.ink}`, borderRadius: 22, transform: `rotate(${(random('cr' + i) - 0.5) * 60 + t * 200}deg)`, boxShadow: `8px 8px 0 ${pal.ink}`, overflow: 'hidden', fontFamily: font, fontWeight: 700, textAlign: 'center'}}>
             <div style={{background: pal.accent, height: 44}} />
@@ -225,16 +229,23 @@ const Icon: React.FC<{kind: string; size: number}> = ({kind, size}) => {
         <path d="M40 110 Q30 80 60 78 L300 78 Q360 80 365 100 Q360 120 300 122 L60 122 Q42 122 40 110Z" fill={pal.accent} /><path d="M40 104 L20 52 L55 52 L85 80" fill={pal.accent} />
         <circle cx="230" cy="100" r="9" fill="#fff" /><circle cx="262" cy="100" r="9" fill="#fff" /><circle cx="294" cy="100" r="9" fill="#fff" /></g></svg>
     );
-  if (kind === 'star') return <Particle kind="star" size={size * 0.6} i={1} />;
+  if (kind === 'sack')
+    return (
+      <svg width={size * 0.8} height={size * 0.9} viewBox="0 0 160 180"><g stroke={pal.ink} strokeWidth="9" strokeLinejoin="round">
+        <path d="M45 20 L115 20 L105 45 Q150 70 145 130 Q140 170 80 172 Q20 170 15 130 Q10 70 55 45Z" fill="#F7F1E3" />
+        <path d="M50 44 L110 44" fill="none" /><text x="80" y="128" textAnchor="middle" fontFamily={font} fontWeight={700} fontSize="40" fill={pal.ink} stroke="none">20kg</text></g></svg>
+    );
+  if (kind === 'star' || kind === 'leaf' || kind === 'drop' || kind === 'coin') return <Particle kind={kind} size={size * 0.6} i={1} />;
   return <Particle kind="dot" size={size * 0.55} i={0} />;
 };
 
 const Compare: React.FC<{s: Scene; dur: number}> = ({s}) => {
   const pal = React.useContext(P);
   const f = useCurrentFrame();
-  const N = Math.min(10, s.n);
+  const N = Math.min(10, Math.ceil(s.n));
   const k = Math.min(s.n, Math.max(0, Math.floor((f - 22) / 4) + 1) * Math.max(1, Math.round(s.n / N)));
-  const big = `${s.bigPrefix || ''}${f < 22 ? '?' : f >= 22 + (N - 1) * 4 ? fmt(s.n) : fmt(Math.min(Math.max(1, k), s.n))}${s.bigUnit || ''}`;
+  const done = f >= 22 + (N - 1) * 4;
+  const big = `${s.bigPrefix || ''}${f < 22 ? '?' : done ? (s.bigText || fmt(s.n)) : fmt(Math.min(Math.max(1, k), Math.floor(s.n)))}${s.bigUnit || ''}`;
   return (
     <AbsoluteFill>
       <Art src={s.img} dur={120} from={1.3} to={1.06} />
@@ -252,7 +263,8 @@ const Compare: React.FC<{s: Scene; dur: number}> = ({s}) => {
         const tx = 100 + (i % 5) * 182, ty = 1265 + Math.floor(i / 5) * 140;
         const x = interpolate(p, [0, 1], [-300, tx]);
         const y = interpolate(p, [0, 1], [1700 - i * 40, ty]) - Math.sin(p * Math.PI) * 300;
-        return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `rotate(${interpolate(p, [0, 0.5, 1], [-35, -20, 0])}deg)`}}><Icon kind={s.icon || 'dot'} size={170} /></div>;
+        const frac = i === N - 1 && s.n % 1 ? s.n % 1 : 1;
+        return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `rotate(${interpolate(p, [0, 0.5, 1], [-35, -20, 0])}deg)`, clipPath: frac < 1 ? `inset(0 ${(1 - frac) * 100}% 0 0)` : undefined}}><Icon kind={s.icon || 'dot'} size={170} /></div>;
       })}
       {s.note ? (
         <Pop at={60} style={{left: 100, top: 1505}} dy={30}>

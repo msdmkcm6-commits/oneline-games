@@ -19,3 +19,9 @@
 
 ## 효과음 규칙
 훅=쾅+동전, 장면 전환=휙, 카운트=틱·끝 띵, 비교=아이콘마다 뿅, 질문=클릭 2번+띵. 더 넣을 땐 episode.json의 `sfx: [[초, "이름", 볼륨]]`.
+
+## 장면 옵션 (12/7 추가)
+- 입자(burst): coin, star, dot, leaf, drop / 비교 아이콘(icon): plane, sack(20kg 포대), star, dot, leaf, drop, coin
+- compare: `n` 소수 가능(마지막 아이콘이 잘려 보임), `bigText`로 최종 숫자 표기 지정(예 "7.5")
+- count: `cards: true`면 날짜 카드가 날아감(일수 세기용), 감소(from 100 → to 40)도 가능
+- 예시: script.coffee.json(커피값), script.elephant-1208.json(코끼리, 데이터팝 색)

@@ -1,0 +1,31 @@
+{
+  "_doc": "데이터팝 12/8 19시 '0초 사건' 코끼리 편. 대본 /mnt/project-files/plans/subs-1000-1207/script-ep-elephant-1208.md. 그림 el-01~06은 Codex(GPT) 키프레임.",
+  "tail": 0.8,
+  "sentences": [
+    {"scene": 0, "tts": "코끼리는 하루 십육 시간, 밥만 먹어요.", "sub": "코끼리는 하루 16시간, 밥만 먹어요"},
+    {"tts": "근데 그렇게 먹는 진짜 이유는 따로 있어요.", "sub": "근데 진짜 이유는 따로 있어요"},
+    {"scene": 1, "tts": "하루에 먹는 양은 최대 백오십 킬로그램.", "sub": "하루 최대 150kg"},
+    {"scene": 2, "tts": "쌀 이십 킬로그램 포대로 일곱 포대 반이에요.", "sub": "쌀 20kg 포대 7.5개"},
+    {"scene": 3, "tts": "물은 하루 백오십에서 이백 리터, 욕조 하나를 채워요.", "sub": "물 하루 150~200L, 욕조 하나"},
+    {"scene": 4, "tts": "그런데 몸이 쓰는 건 먹은 양의 사십 퍼센트 정도뿐.", "sub": "몸이 쓰는 건 40% 정도뿐"},
+    {"scene": 5, "tts": "나머지 절반 넘게는 거의 그대로 똥으로 나와요.", "sub": "절반 넘게 거의 그대로 똥으로"},
+    {"tts": "그래서 깨어 있는 내내 먹어야 겨우 버티는 거예요.", "sub": "그래서 깨어 있는 내내 먹어요"},
+    {"scene": 6, "tts": "너라면 하루 십육 시간 먹기, 십육 시간 굶기?", "sub": "너라면 16시간 먹기? 굶기?"},
+    {"tts": "내일은 더 이상한 동물 숫자. 코끼리는 지금도 먹는 중!", "sub": "내일은 더 이상한 동물 숫자!"}
+  ],
+  "base": {
+    "palette": {"ink": "#242A35", "accent": "#4779CF", "accent2": "#F3CF59", "light": "#F1F7FF", "whip": ["#4779CF", "#F3CF59", "#7CC4FF"]},
+    "audio": {"narr": "audio/narr.mp3", "bgm": "audio/bgm.mp3", "bgmVolume": 0.16, "duckTo": 0.05, "sfxVolume": 1},
+    "scenes": [
+      {"type": "hook", "img": "img/el-01-hook.png", "big": "16시간?!", "tag": "코끼리 하루 밥시간", "burst": "leaf"},
+      {"type": "count", "img": "img/el-02-food.png", "prefix": "하루 최대", "from": 0, "to": 150, "unit": "kg", "countDur": 1.8},
+      {"type": "compare", "img": "img/el-03-sacks.png", "title": "쌀 20kg 포대", "n": 7.5, "bigText": "7.5", "bigUnit": "포대", "icon": "sack"},
+      {"type": "hook", "img": "img/el-04-water.png", "big": "200L", "tag": "물은 하루 150~200L", "burst": "drop", "burstN": 34},
+      {"type": "count", "img": "img/el-02-food.png", "prefix": "쓰는 건", "from": 100, "to": 40, "unit": "%", "countDur": 1.6},
+      {"type": "hook", "img": "img/el-05-poop.png", "big": "그대로 쑥!", "tag": "절반 넘게", "burst": "leaf", "burstN": 30},
+      {"type": "question", "img": "img/el-06-question.png", "line1": "너라면?", "line2": "16시간", "a": "먹기", "b": "굶기"},
+      {"type": "hook", "img": "img/el-01-hook.png", "big": "16시간?!", "tag": "코끼리 하루 밥시간", "burst": "leaf", "loop": true}
+    ]
+  },
+  "sources": "San Diego Zoo Wildlife Alliance(하루 최대 150kg·16시간), SDZWA Library(물 150~200L), SeaWorld(약 40% 이용)"
+}

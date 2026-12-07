@@ -80,7 +80,8 @@
         "unit": "일",
         "per": 4500,
         "resultUnit": "원",
-        "countDur": 2.4
+        "countDur": 2.4,
+        "cards": true
       },
       {
         "type": "compare",
