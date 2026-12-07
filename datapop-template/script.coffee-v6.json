@@ -69,12 +69,14 @@
         "big": "164만원",
         "tag": "1년 커피값",
         "burst": "coin",
-        "burstN": 16
+        "burstN": 10,
+        "zoomFrom": 1.4,
+        "zoomTo": 1.28
       },
       {
         "type": "units",
         "img": "img/v6-02-grid.png",
-        "imgOpacity": 0.15,
+        "imgOpacity": 0.12,
         "head": "365잔",
         "sub": "하루 1잔 × 365일",
         "n": 365,
@@ -97,44 +99,23 @@
         "legend": "1칸 = 4,500원"
       },
       {
-        "type": "vs",
-        "img": "img/v6-04-planes.png",
-        "imgOpacity": 0.18,
-        "head": "제주 왕복 10번",
-        "left": {
-          "icon": "cup",
-          "n": 1,
-          "scale": 0.8,
-          "num": "164만 원",
-          "label": "1년 커피값"
-        },
-        "right": {
-          "icon": "plane",
-          "n": 10,
-          "num": "10번",
-          "label": "제주 왕복"
-        },
-        "sign": "="
+        "type": "hook",
+        "img": "img/v6-03-equals.png",
+        "big": "제주 왕복 10번",
+        "tag": "1년 커피값이면",
+        "burst": "none",
+        "zoomFrom": 1.2,
+        "zoomTo": 1.1
       },
       {
-        "type": "vs",
+        "type": "hook",
         "img": "img/v6-05-car.png",
-        "imgOpacity": 0.18,
-        "head": "10년 1,642만 원",
-        "left": {
-          "icon": "cup",
-          "n": 10,
-          "num": "10년",
-          "label": "커피값"
-        },
-        "right": {
-          "icon": "car",
-          "n": 1,
-          "scale": 1.1,
-          "num": "경차 1대",
-          "label": "값과 비슷"
-        },
-        "sign": "≈"
+        "big": "1,642만 원",
+        "tag": "10년이면 경차 1대 값",
+        "burst": "coin",
+        "burstN": 10,
+        "zoomFrom": 1.2,
+        "zoomTo": 1.1
       },
       {
         "type": "question",
@@ -150,8 +131,10 @@
         "big": "164만원",
         "tag": "1년 커피값",
         "burst": "coin",
-        "burstN": 16,
-        "loop": true
+        "burstN": 10,
+        "loop": true,
+        "zoomFrom": 1.4,
+        "zoomTo": 1.28
       }
     ],
     "transition": "cut"
