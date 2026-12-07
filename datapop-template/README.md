@@ -8,7 +8,7 @@
 - `tools/build-timing.mjs` 나레이션 mp3의 무음 구간으로 문장·장면 시간을 잡아 episode.json 생성
 - `public/sfx` 효과음(ffmpeg 합성, 저작권 없음): boom coin whoosh tick ding pop click
 - `public/img` (저장소에 없음) GPT 키프레임 1024x1536, `public/Gmarket*.woff` (저장소에 없음)
-- `public/audio/narr.mp3` Typecast 진우, `public/audio/bgm.mp3` YouTube 오디오 보관함
+- `public/audio/narr.mp3` Typecast 진우, `public/audio/bgm.mp3` Envato Elements 곡(12/7 사용자 지시, 라이선스 프로젝트명 DataPop Shorts로 등록 후 다운로드, 채널 권리 주장 해제 등록 확인)
 
 ## 한 편 만들기
 1. 대본 JSON 작성(문장마다 tts=한글 숫자, sub=아라비아 숫자, 장면 시작 문장에 scene 번호)
