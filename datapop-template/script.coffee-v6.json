@@ -1,0 +1,160 @@
+{
+  "_doc": "커피값 v6 인포그래픽형(12/7 사용자: 캐릭터보다 내용을 그림으로). 같은 나레이션. 화면 하나에 숫자 하나+관계 그림.",
+  "tail": 0.8,
+  "sentences": [
+    {
+      "tts": "커피값, 일 년이면 백육십사만 원이에요.",
+      "sub": "커피값, 1년이면 164만 원",
+      "scene": 0
+    },
+    {
+      "tts": "근데 진짜 무서운 건 따로 있어요.",
+      "sub": "근데 진짜 무서운 건 따로 있어요"
+    },
+    {
+      "tts": "하루 사천오백 원씩, 삼백육십오 일.",
+      "sub": "하루 4,500원씩 365일",
+      "scene": 1
+    },
+    {
+      "tts": "정확히 백육십사만 이천오백 원이에요.",
+      "sub": "정확히 164만 2,500원",
+      "scene": 2
+    },
+    {
+      "tts": "제주도 왕복 비행기를 열 번 타는 돈이에요.",
+      "sub": "제주 왕복 비행기 10번 값",
+      "scene": 3
+    },
+    {
+      "tts": "더 무서운 건, 십 년이면 천육백사십이만 원.",
+      "sub": "10년이면 1,642만 원",
+      "scene": 4
+    },
+    {
+      "tts": "경차 한 대 값이 컵에 담겨 사라져요.",
+      "sub": "경차 한 대 값이 컵 속으로"
+    },
+    {
+      "tts": "너라면 커피? 여행?",
+      "sub": "너라면 커피? 여행?",
+      "scene": 5
+    },
+    {
+      "tts": "내일은 배달비 일 년이에요!",
+      "sub": "내일은 배달비 1년!"
+    }
+  ],
+  "base": {
+    "palette": {
+      "ink": "#242A35",
+      "accent": "#4779CF",
+      "accent2": "#F3CF59",
+      "light": "#F1F7FF",
+      "whip": [
+        "#4779CF"
+      ]
+    },
+    "audio": {
+      "narr": "audio/narr.mp3",
+      "bgm": "audio/bgm.mp3",
+      "bgmVolume": 0.16,
+      "duckTo": 0.05,
+      "sfxVolume": 1
+    },
+    "scenes": [
+      {
+        "type": "hook",
+        "img": "img/v6-01-hook.png",
+        "big": "164만원",
+        "tag": "1년 커피값",
+        "burst": "coin",
+        "burstN": 16
+      },
+      {
+        "type": "units",
+        "img": "img/v6-02-grid.png",
+        "imgOpacity": 0.15,
+        "head": "365잔",
+        "sub": "하루 1잔 × 365일",
+        "n": 365,
+        "cols": 20,
+        "icon": "cup",
+        "legend": "1칸 = 4,500원",
+        "spread": 30
+      },
+      {
+        "type": "units",
+        "img": "img/v6-02-grid.png",
+        "imgOpacity": 0.15,
+        "head": "164만 2,500원",
+        "sub": "4,500원 × 365",
+        "n": 365,
+        "cols": 20,
+        "icon": "cup",
+        "hiFrom": 0,
+        "spread": 0,
+        "legend": "1칸 = 4,500원"
+      },
+      {
+        "type": "vs",
+        "img": "img/v6-04-planes.png",
+        "imgOpacity": 0.18,
+        "head": "제주 왕복 10번",
+        "left": {
+          "icon": "cup",
+          "n": 1,
+          "scale": 0.8,
+          "num": "164만 원",
+          "label": "1년 커피값"
+        },
+        "right": {
+          "icon": "plane",
+          "n": 10,
+          "num": "10번",
+          "label": "제주 왕복"
+        },
+        "sign": "="
+      },
+      {
+        "type": "vs",
+        "img": "img/v6-05-car.png",
+        "imgOpacity": 0.18,
+        "head": "10년 1,642만 원",
+        "left": {
+          "icon": "cup",
+          "n": 10,
+          "num": "10년",
+          "label": "커피값"
+        },
+        "right": {
+          "icon": "car",
+          "n": 1,
+          "scale": 1.1,
+          "num": "경차 1대",
+          "label": "값과 비슷"
+        },
+        "sign": "≈"
+      },
+      {
+        "type": "question",
+        "img": "img/v6-06-choice.png",
+        "line1": "하루 4,500원,",
+        "line2": "어디에 쓸래?",
+        "a": "커피",
+        "b": "여행"
+      },
+      {
+        "type": "hook",
+        "img": "img/v6-01-hook.png",
+        "big": "164만원",
+        "tag": "1년 커피값",
+        "burst": "coin",
+        "burstN": 16,
+        "loop": true
+      }
+    ],
+    "transition": "cut"
+  },
+  "transition": "cut"
+}

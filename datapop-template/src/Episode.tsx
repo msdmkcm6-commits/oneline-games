@@ -4,8 +4,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Sequence, Easing, random} from 'remotion';
 
 type Pal = {ink: string; accent: string; accent2: string; light: string; whip: string[]};
-type Scene = {type: 'hook' | 'count' | 'compare' | 'question'; start: number; img: string; [k: string]: any};
-export type EpisodeProps = {duration: number; palette: Pal; audio: {narr?: string; bgm?: string; bgmVolume?: number; duckTo?: number; sfxVolume?: number; narrOffset?: number}; scenes: Scene[]; subs: [number, number, string][]; sfx?: [number, string, number?][]};
+type Scene = {type: 'hook' | 'count' | 'compare' | 'question' | 'units' | 'vs' | 'bar'; start: number; img: string; [k: string]: any};
+export type EpisodeProps = {duration: number; palette: Pal; audio: {narr?: string; bgm?: string; bgmVolume?: number; duckTo?: number; sfxVolume?: number; narrOffset?: number}; scenes: Scene[]; subs: [number, number, string][]; transition?: 'whip' | 'cut'; sfx?: [number, string, number?][]};
 
 // 효과음 자동 배치: 훅=쾅+동전, 전환=휙, 숫자=틱·끝 띵, 비교=아이콘마다 뿅, 질문=클릭+띵. sfx 배열로 추가 가능([초, 이름, 볼륨]).
 type Hit = {f: number; name: string; vol: number};
@@ -13,7 +13,11 @@ const buildSfx = (scenes: Scene[], total: number, extra: [number, string, number
   const out: Hit[] = [];
   scenes.forEach((s, i) => {
     const st = Math.round(s.start * 30);
-    if (i > 0 && !s.loop) out.push({f: st - 5, name: 'whoosh', vol: 0.55});
+    if (i > 0 && !s.loop) out.push({f: st - 3, name: 'whoosh', vol: 0.45});
+    if (['units', 'vs', 'bar'].includes(s.type)) out.push({f: st + 1, name: 'boom', vol: 0.35});
+    if (s.type === 'units') for (let k = 0; k < 6; k++) out.push({f: st + 6 + k * 4, name: 'tick', vol: 0.3});
+    if (s.type === 'vs') { out.push({f: st + 6, name: 'pop', vol: 0.5}); out.push({f: st + 14, name: 'click', vol: 0.6}); out.push({f: st + 18, name: 'pop', vol: 0.5}); }
+    if (s.type === 'bar') out.push({f: st + 30, name: 'ding', vol: 0.5});
     if (s.type === 'hook' && !s.loop) { out.push({f: st, name: 'boom', vol: 0.9}); out.push({f: st + 2, name: 'coin', vol: 0.6}); }
     if (s.type === 'count') {
       const c0 = st + 12, c1 = c0 + Math.round((s.countDur || 2.6) * 30);
@@ -303,7 +307,136 @@ const Question: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
   );
 };
 
-const MAP: Record<string, React.FC<{s: Scene; dur: number}>> = {hook: Hook, count: Count, compare: Compare, question: Question};
+
+// ---------- 인포그래픽 장면 (12/7 v6: 캐릭터보다 숫자 관계를 그림으로) ----------
+const Glyph: React.FC<{kind: string; size: number; fill?: string}> = ({kind, size, fill}) => {
+  const pal = React.useContext(P);
+  const c = fill || pal.accent;
+  const st = {stroke: pal.ink, strokeWidth: 8, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  const box = (ch: React.ReactNode) => <svg width={size} height={size} viewBox="0 0 100 100">{ch}</svg>;
+  switch (kind) {
+    case 'cup': return box(<g {...st}><path d="M24 30 L76 30 L68 92 L32 92Z" fill="#fff" /><path d="M20 20 L80 20 L80 31 L20 31Z" fill={c} /><path d="M28 52 L72 52 L69 74 L31 74Z" fill={c} stroke="none" /></g>);
+    case 'person': return box(<g {...st}><circle cx="50" cy="24" r="15" fill="#fff" /><path d="M24 92 L24 62 Q24 44 50 44 Q76 44 76 62 L76 92Z" fill={c} /></g>);
+    case 'ant': return box(<g {...st} fill={c}><ellipse cx="22" cy="58" rx="13" ry="11" /><ellipse cx="46" cy="58" rx="10" ry="9" /><ellipse cx="74" cy="56" rx="18" ry="14" /><path d="M40 66 L30 84 M48 67 L50 86 M56 64 L66 84 M16 50 L8 34" fill="none" /></g>);
+    case 'plane': return box(<g {...st}><path d="M14 52 Q12 42 24 42 L78 42 Q94 44 94 52 Q94 60 78 62 L24 62 Q12 62 14 52Z" fill="#fff" /><path d="M44 46 L30 18 L42 18 L62 46Z" fill={c} /><path d="M44 58 L30 86 L42 86 L62 58Z" fill={c} /><path d="M16 50 L8 30 L20 30 L28 44" fill={c} /></g>);
+    case 'car': return box(<g {...st}><path d="M8 70 L8 54 L24 50 L34 32 L66 32 L78 50 L92 54 L92 70Z" fill={c} /><circle cx="28" cy="72" r="10" fill="#fff" /><circle cx="72" cy="72" r="10" fill="#fff" /><path d="M38 38 L50 38 L50 50 L32 50Z" fill="#fff" /></g>);
+    case 'coin': return box(<g {...st}><circle cx="50" cy="50" r="40" fill={pal.accent2} /><circle cx="50" cy="50" r="26" fill="none" /></g>);
+    case 'cal': return box(<g {...st}><rect x="14" y="20" width="72" height="70" rx="8" fill="#fff" /><rect x="14" y="20" width="72" height="20" rx="8" fill={c} /></g>);
+    case 'drop': return box(<g {...st}><path d="M50 8 Q84 52 78 66 A29 29 0 0 1 22 66 Q16 52 50 8Z" fill={c} /></g>);
+    case 'bee': return box(<g {...st}><ellipse cx="34" cy="34" rx="16" ry="12" fill="#fff" /><ellipse cx="62" cy="32" rx="16" ry="12" fill="#fff" /><ellipse cx="50" cy="62" rx="30" ry="22" fill={pal.accent2} /><path d="M42 42 L42 82 M58 42 L58 82" fill="none" /></g>);
+    case 'flower': return box(<g {...st}><circle cx="50" cy="28" r="16" fill={c} /><circle cx="28" cy="50" r="16" fill={c} /><circle cx="72" cy="50" r="16" fill={c} /><circle cx="50" cy="72" r="16" fill={c} /><circle cx="50" cy="50" r="12" fill={pal.accent2} /></g>);
+    case 'spoon': return box(<g {...st}><ellipse cx="50" cy="28" rx="18" ry="22" fill={pal.accent2} /><path d="M50 50 L50 92" fill="none" strokeWidth={12} /></g>);
+    default: return box(<circle cx="50" cy="50" r="38" fill={c} {...st} />);
+  }
+};
+
+const Head: React.FC<{text: string; sub?: string}> = ({text, sub}) => {
+  const pal = React.useContext(P);
+  return (
+    <>
+      <Slam at={0} from={1.6} style={{left: 0, width: 1080, top: 250, display: 'flex', justifyContent: 'center'}}><Sticker text={text} size={fit(text, 170)} color={pal.accent2} /></Slam>
+      {sub ? <Pop at={4} style={{left: 0, width: 1080, top: 440, display: 'flex', justifyContent: 'center'}} dy={30}><div style={{fontFamily: font, fontWeight: 700, fontSize: fit(sub, 56, 900), color: pal.ink, background: '#fff', border: `6px solid ${pal.ink}`, borderRadius: 999, padding: '10px 34px', whiteSpace: 'nowrap'}}>{sub}</div></Pop> : null}
+    </>
+  );
+};
+
+const Bg: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
+  const pal = React.useContext(P);
+  return (
+    <AbsoluteFill style={{background: s.bg || pal.light}}>
+      {s.img ? <div style={{position: 'absolute', inset: 0, opacity: s.imgOpacity ?? 0.22}}><Art src={s.img} dur={dur} from={1.1} to={1.04} /></div> : null}
+    </AbsoluteFill>
+  );
+};
+
+// 개수: 아이콘 n개를 격자로 (1칸 = legend)
+const Units: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
+  const pal = React.useContext(P);
+  const f = useCurrentFrame();
+  const n = Math.ceil(s.n), cols = s.cols || Math.ceil(Math.sqrt(n * 0.6)), rows = Math.ceil(n / cols);
+  const top = 560, H = 900, W = 940;
+  const cell = Math.min(W / cols, H / rows);
+  const x0 = 540 - (cell * cols) / 2, y0 = top + (H - cell * rows) / 2;
+  const spread = s.spread ?? 24;
+  return (
+    <AbsoluteFill>
+      <Bg s={s} dur={dur} />
+      <Head text={s.head} sub={s.sub} />
+      {new Array(n).fill(0).map((_, i) => {
+        const r = Math.floor(i / cols), c = i % cols;
+        const at = 6 + (i / Math.max(1, n - 1)) * spread;
+        const p = spring({frame: f - at, fps: FPS, config: {damping: 12, stiffness: 240}});
+        if (f < at) return null;
+        const hi = s.hiFrom !== undefined && i >= s.hiFrom;
+        const frac = i === n - 1 && s.n % 1 ? s.n % 1 : 1;
+        return <div key={i} style={{position: 'absolute', left: x0 + c * cell, top: y0 + r * cell, transform: `scale(${p})`, clipPath: frac < 1 ? `inset(0 ${(1 - frac) * 100}% 0 0)` : undefined}}><Glyph kind={s.icon} size={cell * 0.92} fill={hi ? pal.accent2 : undefined} /></div>;
+      })}
+      {s.legend ? <Pop at={spread + 10} style={{left: 0, width: 1080, top: 1478, display: 'flex', justifyContent: 'center'}} dy={30}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, background: '#fff', border: `6px solid ${pal.ink}`, borderRadius: 24, padding: '8px 26px', fontFamily: font, fontWeight: 700, fontSize: 44, color: pal.ink}}><Glyph kind={s.icon} size={60} />{s.legend}</div>
+      </Pop> : null}
+    </AbsoluteFill>
+  );
+};
+
+// 비교: 왼쪽 vs 오른쪽 (크기 scale 또는 개수 n), 가운데 기호
+const Vs: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
+  const pal = React.useContext(P);
+  const side = (d: any, x: number, at: number) => {
+    const n = Math.min(d.n || 1, 30), cols = n > 4 ? Math.ceil(Math.sqrt(n * 0.5)) : n, rows = Math.ceil(n / cols);
+    const size = Math.min(420 / cols, 440 / rows) * (d.scale || 1) * (n > 1 ? 1 : 0.9);
+    return (
+      <Pop at={at} style={{left: x - 240, top: 600, width: 480, height: 820}} dy={120}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 480, height: 500, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{display: 'flex', flexWrap: 'wrap', width: cols * size, justifyContent: 'center'}}>
+            {new Array(n).fill(0).map((_, i) => <Glyph key={i} kind={d.icon} size={size} fill={d.color} />)}
+          </div>
+        </div>
+        <div style={{position: 'absolute', left: 0, top: 530, width: 480, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+          <Sticker text={d.num} size={fit(d.num, 96, 460)} color={d.color || pal.accent2} stroke={10} />
+          <div style={{marginTop: 26, fontFamily: font, fontWeight: 700, fontSize: fit(d.label, 46, 440), color: pal.ink}}>{d.label}</div>
+        </div>
+      </Pop>
+    );
+  };
+  return (
+    <AbsoluteFill>
+      <Bg s={s} dur={dur} />
+      <Head text={s.head} sub={s.sub} />
+      {side(s.left, 290, 6)}
+      <Slam at={14} style={{left: 0, width: 1080, top: 790, display: 'flex', justifyContent: 'center'}}><Sticker text={s.sign || '='} size={110} color="#fff" stroke={12} /></Slam>
+      {side(s.right, 790, 18)}
+    </AbsoluteFill>
+  );
+};
+
+// 비율: 큰 막대가 pct까지 채워짐, 나머지 칸에 라벨
+const Bar: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
+  const pal = React.useContext(P);
+  const f = useCurrentFrame();
+  const p = interpolate(f, [8, 30], [0, s.pct / 100], {...clamp, easing: Easing.out(Easing.cubic)});
+  const X = 200, Y = 600, W = 680, H = 820;
+  return (
+    <AbsoluteFill>
+      <Bg s={s} dur={dur} />
+      <Head text={s.head} sub={s.sub} />
+      <div style={{position: 'absolute', left: X, top: Y, width: W, height: H, borderRadius: 40, border: `10px solid ${pal.ink}`, background: '#fff', overflow: 'hidden', boxShadow: `16px 16px 0 ${pal.ink}`}}>
+        <div style={{position: 'absolute', left: 0, bottom: 0, width: '100%', height: `${p * 100}%`, background: pal.accent, borderTop: `8px solid ${pal.ink}`}} />
+        <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: `${(1 - p) * 100}%`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, fontWeight: 700, fontSize: 56, color: pal.ink, opacity: interpolate(f, [30, 36], [0, 1], clamp)}}>{s.labelB}</div>
+        <div style={{position: 'absolute', left: 0, bottom: 0, width: '100%', height: `${p * 100}%`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, fontWeight: 700, fontSize: 56, color: '#fff', opacity: interpolate(f, [30, 36], [0, 1], clamp)}}>{s.labelA}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// 짧은 펀치 전환(빈 화면 없이): 새 장면이 살짝 커졌다가 자리 잡음
+const Punch: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [0, 6], [1.07, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  return <AbsoluteFill style={{transform: `scale(${k})`}}>{children}</AbsoluteFill>;
+};
+
+const MAP: Record<string, React.FC<{s: Scene; dur: number}>> = {hook: Hook, count: Count, compare: Compare, question: Question, units: Units, vs: Vs, bar: Bar};
+
 
 export const Episode: React.FC<EpisodeProps> = (props) => {
   const {scenes, subs, palette, audio, duration} = props;
@@ -317,9 +450,9 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
           const from = Math.round(s.start * FPS);
           const to = i + 1 < scenes.length ? Math.round(scenes[i + 1].start * FPS) : total;
           const C = MAP[s.type] || Hook;
-          return <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)}><C s={s} dur={to - from} /></Sequence>;
+          return <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)}>{props.transition === 'cut' && i > 0 && !s.loop ? <Punch><C s={s} dur={to - from} /></Punch> : <C s={s} dur={to - from} />}</Sequence>;
         })}
-        {scenes.slice(1).map((s, i) => (s.loop ? null : <Whip key={i} at={Math.round(s.start * FPS)} color={palette.whip[i % palette.whip.length]} />))}
+        {props.transition === 'cut' ? null : scenes.slice(1).map((s, i) => (s.loop ? null : <Whip key={i} at={Math.round(s.start * FPS)} color={palette.whip[i % palette.whip.length]} />))}
         <Subs subs={subs} />
         {audio.narr ? <Audio src={staticFile(audio.narr)} startFrom={Math.round((audio.narrOffset || 0) * FPS)} /> : null}
         {buildSfx(scenes, total, props.sfx).map((h, i) => (

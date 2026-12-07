@@ -37,7 +37,7 @@ base.scenes.forEach((s, i) => {
 });
 const last = base.scenes[base.scenes.length - 1];
 const duration = r2(last.loop ? speechEnd + tail : speechEnd + 0.3);
-const ep = {...base, duration, subs, audio: {...base.audio, narrOffset: r2(shift)}};
+const ep = {...base, transition: sc.transition || base.transition, duration, subs, audio: {...base.audio, narrOffset: r2(shift)}};
 fs.writeFileSync(outPath, JSON.stringify(ep, null, 2));
 console.log(`길이 ${duration}s, 나레이션 ${r2(dur)}s(앞 무음 ${r2(shift)}s)`);
 seg.forEach(([a, b], i) => console.log(`${String(i + 1).padStart(2)} ${r2(a - shift)}–${r2(b - shift)}s ${sc.sentences[i].sub}`));
