@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#213e37">
+<title>골목 붕어빵 · 60초 장사</title>
+<style>
+:root{--ink:#263d35;--cream:#fff5df;--orange:#cc4b25;--gold:#ffc766;--muted:#667268;--line:#dddbc6}
+*{box-sizing:border-box}body{margin:0;background:#213e37;color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #ec692f;outline-offset:4px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(2px)}
+.shop{max-width:460px;min-height:100svh;margin:auto;background:var(--cream);overflow:hidden;position:relative;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 70px #0003}.awning{height:24px;background:repeating-linear-gradient(90deg,#bc472a 0 33px,#ffe7bb 33px 66px);border-radius:0 0 12px 12px;border-bottom:4px solid #0001}header{padding:20px 24px 15px;display:flex;align-items:center;justify-content:space-between}.eyebrow{font-size:10px;letter-spacing:2.6px;font-weight:800;color:#a14228}h1{font-size:29px;letter-spacing:-1.5px;margin:3px 0 0;font-weight:900}.stamp{border:1px solid #b54d32;border-radius:50%;width:53px;height:53px;display:grid;place-content:center;transform:rotate(10deg);color:#a14028;text-align:center;font-size:11px;line-height:1.4;font-weight:800}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0 22px 14px;padding:14px 0;background:#fffaf0;border:1px solid var(--line);border-radius:16px}.stat{text-align:center}.stat+.stat{border-left:1px solid var(--line)}.stat small{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.stat strong{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-1px}.stat strong span{font-size:12px;margin-left:3px;letter-spacing:0}.stat:first-child strong{color:var(--orange)}.urgent{color:#ba2820!important}
+.goal{margin:0 24px 16px}.goal-line{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px}.goal-line span:last-child{color:#75796b;font-weight:500}.track{height:7px;background:#e4e2cc;border-radius:8px;overflow:hidden}.track i{display:block;background:#46725b;height:100%;width:0;transition:width .25s}
+.counter{background:#d7c3a4;padding:13px 15px 16px;border-top:1px solid #baa385;border-bottom:5px solid #a68c6c;position:relative}.counter-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 11px;font-size:11px;font-weight:800;letter-spacing:1px}.heat{display:flex;align-items:center;gap:5px}.heat i{height:5px;width:5px;background:#b84d2c;border-radius:50%}.pause{min-width:64px;min-height:32px;border:1px solid #88745c;border-radius:7px;background:#e8d9be;color:#403b30;font-size:11px;font-weight:700;letter-spacing:0}.grill{background:linear-gradient(130deg,#3d4946,#26302e);padding:13px;border:3px solid #515c54;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;box-shadow:0 5px 0 #1b2522,0 8px 13px #0003;position:relative}.mold{position:relative;min-width:0;height:125px;border:1px solid #58635a;border-radius:15px;background:linear-gradient(145deg,#25312e,#34423c);color:#eee8d6;padding:5px 10px 8px;box-shadow:inset 0 3px 7px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .15s,background .15s}.mold .number{position:absolute;top:7px;left:9px;font-size:9px;color:#a3ada1}.fish{width:120px;max-width:100%;height:70px;overflow:visible;filter:drop-shadow(0 4px 2px #0005);color:#1b2622;--detail:#4e6053;transition:color .3s}.fish .details{fill:none;stroke:var(--detail);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mold[data-stage="raw"] .fish{color:#f6dda0;--detail:#b88a4b}.mold[data-stage="ready"]{border-color:#ffce77;background:#4a4937}.mold[data-stage="ready"] .fish{color:#efac48;--detail:#9e5b27}.mold[data-stage="burnt"]{border-color:#b77d6a}.mold[data-stage="burnt"] .fish{color:#654135;--detail:#2d211d}.mold.back .fish{transform:scaleX(-1)}.action{font-size:12px;font-weight:750;min-height:18px}.mold[data-stage="empty"] .action{color:#b8c3b4}.mold[data-stage="ready"] .action{color:#ffdb90}.meter{position:relative;width:90%;height:4px;border-radius:4px;background:linear-gradient(to right,#758780 0 50%,#f2b855 50% 83.33%,#a25b4b 83.33%);margin-top:4px}.meter i{position:absolute;top:-2px;width:3px;height:8px;border-radius:2px;background:#fff;left:0}.mold[data-stage="empty"] .meter{visibility:hidden}.pop{position:absolute;inset:22px 0 auto;text-align:center;background:#fff1cf;color:#94401e;padding:7px;border-radius:8px;font-size:13px;font-weight:900;box-shadow:0 4px 10px #0003;pointer-events:none;animation:pop .8s both;z-index:2}
+.below{padding:16px 24px 18px}.message{min-height:21px;font-size:13px;text-align:center;font-weight:700;margin:0 0 13px;color:#50634f}.steps{display:flex;justify-content:center;gap:8px;color:#6f7163;font-size:11px}.steps b{color:#364c40}.footer{display:flex;align-items:center;justify-content:space-between;margin-top:15px;border-top:1px dashed #c6c8b4;padding-top:13px;font-size:11px;color:#747a6a}.footer b{color:#465b48}
+.veil{position:absolute;inset:0;background:#15342be0;z-index:5;display:flex;justify-content:center;align-items:center;padding:22px;backdrop-filter:blur(5px)}.veil[hidden]{display:none}.card{width:100%;border:1px solid #ffedbb;background:#fff5df;border-radius:25px;padding:28px 24px 23px;text-align:center;box-shadow:0 20px 60px #0004}.card .hero-fish{width:145px;height:90px;color:#edac4a;--detail:#a36029;transform:rotate(-12deg);margin:6px auto 10px;display:block;filter:drop-shadow(0 7px 0 #d5923d33)}.card h2{font-size:29px;letter-spacing:-1px;margin:8px 0 12px;line-height:1.25}.card p{font-size:14px;line-height:1.8;color:#69705d;margin:0}.instructions{margin:20px 0;text-align:left;display:grid;gap:11px;font-size:13px}.instructions div{display:flex;gap:10px;align-items:center}.instructions b{background:#e7e4ca;border-radius:50%;display:grid;place-items:center;width:25px;height:25px;flex-shrink:0}.primary{min-height:52px;width:100%;border:0;border-bottom:4px solid #923c22;border-radius:12px;background:#c8502b;color:#fff8e6;font-size:16px;font-weight:850;margin-top:20px}.card .note{font-size:11px;margin-top:13px}.result{display:flex;justify-content:space-around;margin:20px 0;background:#edead6;padding:16px;border-radius:12px}.result strong{display:block;font-size:25px}.result span{font-size:11px;color:#63705c}.secondary{border:0;background:none;color:#48604c;min-height:44px;margin-top:5px;font-size:13px}.card:focus{outline:none}@keyframes pop{0%{opacity:0;transform:translateY(8px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}@media(max-height:740px){header{padding-top:13px;padding-bottom:12px}.mold{height:108px}.fish{height:57px}.below{padding-top:13px}.stats{padding:10px 0}.goal{margin-bottom:12px}.card{padding-top:20px;padding-bottom:18px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fish" viewBox="0 0 160 90"><path fill="currentColor" stroke="var(--detail)" stroke-width="2.5" stroke-linejoin="round" d="M39 44 14 22 13 65 38 51C48 77 92 82 122 65Q145 55 145 44Q139 23 118 21L104 11 79 16 64 14 59 23Q43 28 39 44Z"/><g class="details"><path d="M110 24Q95 45 111 67M116 47Q129 53 138 45M40 44 25 36M39 51 25 56M64 26Q76 34 64 42Q76 50 64 58M81 25Q93 34 81 42Q93 50 81 60M48 35Q60 43 48 51M77 65 87 74M91 64 98 71M68 18 73 24M84 17 88 23"/><circle cx="122" cy="35" r="3" fill="var(--detail)"/></g></symbol></defs></svg>
+<main class="shop">
+<div class="awning" aria-hidden="true"></div>
+<header><div><div class="eyebrow">WINTER STREET KITCHEN</div><h1>골목 붕어빵</h1></div><div class="stamp">갓 구운<br>행복 한 입</div></header>
+<section class="stats" aria-label="장사 현황"><div class="stat"><small>남은 시간</small><strong id="time">60<span>초</span></strong></div><div class="stat"><small>판매한 붕어빵</small><strong id="sold">0<span>개</span></strong></div><div class="stat"><small>오늘의 매출</small><strong id="money">0<span>원</span></strong></div></section>
+<div class="goal"><div class="goal-line"><span id="goalText">오늘의 목표 · 20개 판매</span><span id="progressText">0 / 20</span></div><div class="track"><i id="progress"></i></div></div>
+<section class="counter" aria-label="붕어빵 굽는 곳"><div class="counter-head"><span class="heat"><i></i><i></i><i></i> 따끈한 붕어빵 공방</span><button class="pause" id="pause" disabled>잠깐 쉬기</button></div><div class="grill" id="grill"></div></section>
+<section class="below"><p class="message" id="message" role="status" aria-live="polite">작은 가게의 사장님이 되어 보세요.</p><div class="steps"><span><b>①</b> 반죽 넣기</span><span>→</span><span><b>②</b> 노릇하면 뒤집기</span><span>→</span><span><b>③</b> 꺼내기</span></div><div class="footer"><span>정성 한 스푼, 타이밍 한 끗.</span><span>최고 기록 <b id="best">0개</b></span></div></section>
+<div class="veil" id="overlay"><section class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></section></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DURATION=60000,GOAL=20,READY=3000,BURN=5000;
+let slots=[],running=false,paused=false,started=0,pauseStarted=0,sold=0,waste=0,best=0,lastTick=0;
+try{best=Math.max(0,Number(localStorage.getItem('alley-fish-best'))||0)}catch{}
+$('best').textContent=best+'개';
+const fishMarkup='<svg class="fish" aria-hidden="true"><use href="#fish"></use></svg>';
+function makeSlots(){
+ $('grill').replaceChildren();slots=[];
+ for(let i=0;i<6;i++){
+  const button=document.createElement('button');button.className='mold';button.type='button';button.dataset.stage='empty';
+  button.innerHTML='<span class="number">0'+(i+1)+'</span>'+fishMarkup+'<span class="action">+ 반죽 넣기</span><span class="meter" aria-hidden="true"><i></i></span>';
+  const slot={phase:0,since:0,first:0,button,label:button.querySelector('.action'),needle:button.querySelector('.meter i'),visual:''};
+  button.addEventListener('click',()=>tap(i));slots.push(slot);$('grill').append(button);renderSlot(slot,0);
+ }
+}
+function quality(age){return age>=BURN?'burnt':age>=READY?'ready':'raw'}
+function renderSlot(s,now){
+ const age=now-s.since;
+ const stage=s.phase===0?'empty':s.first>=BURN?'burnt':quality(age);
+ let label=s.phase===0?'+ 반죽 넣기':stage==='burnt'?'탔어요 · 꺼내기':stage==='ready'?(s.phase===1?'지금 뒤집기!':'지금 꺼내기!'):(s.phase===1?'앞면 굽는 중':'뒷면 굽는 중');
+ if(s.visual!==stage+label){s.visual=stage+label;s.button.dataset.stage=stage;s.label.textContent=label;s.button.setAttribute('aria-label',(slots.indexOf(s)+1)+'번 틀, '+label);}
+ s.button.classList.toggle('back',s.phase===2);
+ s.needle.style.left=Math.min(100,Math.max(0,age/6000*100))+'%';
+}
+function say(text){$('message').textContent=text}
+function feedback(s,text){const el=document.createElement('span');el.className='pop';el.textContent=text;s.button.append(el);setTimeout(()=>el.remove(),850)}
+function updateScore(){
+ $('sold').innerHTML=sold+'<span>개</span>';$('money').innerHTML=(sold*1000).toLocaleString('ko-KR')+'<span>원</span>';
+ $('progress').style.width=Math.min(100,sold/GOAL*100)+'%';$('progressText').textContent=sold+' / '+GOAL;
+ $('goalText').textContent=sold>=GOAL?'목표 달성! 최고 기록에 도전':'오늘의 목표 · 20개 판매';
+}
+function tap(i){
+ if(!running||paused)return;const now=performance.now();if(now-started>=DURATION){finish();return}
+ const s=slots[i],age=now-s.since;
+ if(s.phase===0){s.phase=1;s.since=now;s.first=0;say('반죽을 넣었어요. 노릇해질 때까지 기다려요.');}
+ else if(s.phase===1&&age<BURN){s.first=age;s.phase=2;s.since=now;feedback(s,'휙! 뒤집기');say(age<READY?'조금 빨랐어요! 앞면이 덜 익었어요.':'잘 뒤집었어요! 뒷면도 노릇하게 구워요.');}
+ else{
+  const burnt=age>=BURN||s.first>=BURN;
+  if(!burnt&&s.phase===2&&s.first>=READY&&age>=READY){sold++;feedback(s,'+1,000원');say(sold===GOAL?'20개 달성! 남은 시간에도 계속 팔아 보세요.':'겉바속촉! 손님에게 하나 팔았어요.');}
+  else{waste++;feedback(s,burnt?'까맣게 탔어요':'아직 덜 익었어요');say(burnt?'아깝다! 다음에는 노릇할 때 눌러 주세요.':'양쪽 모두 노릇해져야 팔 수 있어요.');}
+  s.phase=0;s.first=0;updateScore();
+ }
+ renderSlot(s,now);
+}
+function showModal(content){$('card').innerHTML=content;$('overlay').hidden=false;document.querySelectorAll('.shop > :not(.veil)').forEach(el=>el.inert=true);$('card').focus()}
+function hideModal(){ $('overlay').hidden=true;document.querySelectorAll('.shop > :not(.veil)').forEach(el=>el.inert=false) }
+function start(){sold=0;waste=0;running=true;paused=false;started=performance.now();makeSlots();updateScore();hideModal();$('pause').disabled=false;$('time').classList.remove('urgent');$('time').innerHTML='60<span>초</span>';say('장사 시작! 빈 틀을 눌러 반죽을 넣으세요.');slots[0].button.focus({preventScroll:true})}
+function pause(){
+ if(!running||paused)return;const now=performance.now();if(now-started>=DURATION){finish();return}paused=true;pauseStarted=now;
+ showModal('<div class="eyebrow">TAKE A LITTLE BREAK</div><h2 id="modalTitle">불을 잠시 껐어요</h2><p>시간도 붕어빵도 그대로예요.<br>준비되면 다시 장사를 시작해요.</p><button class="primary" id="resume">이어서 굽기</button>');
+ $('resume').onclick=()=>{const elapsed=performance.now()-pauseStarted;started+=elapsed;slots.forEach(s=>{if(s.phase)s.since+=elapsed});paused=false;hideModal();$('pause').focus({preventScroll:true})};
+}
+function finish(){
+ if(!running)return;running=false;paused=false;$('pause').disabled=true;$('time').innerHTML='0<span>초</span>';slots.forEach(s=>s.button.disabled=true);
+ const record=sold>best;if(record){best=sold;try{localStorage.setItem('alley-fish-best',String(best))}catch{}}$('best').textContent=best+'개';
+ const win=sold>=GOAL;
+ showModal('<div class="eyebrow">TODAY’S KITCHEN · CLOSED</div>'+fishMarkup.replace('class="fish"','class="fish hero-fish"')+'<h2 id="modalTitle">'+(win?'소문난 붕어빵 맛집!':'내일은 더 노릇하게!')+'</h2><p>'+(win?'오늘의 목표 20개를 달성했어요.':'목표까지 '+(GOAL-sold)+'개! 다시 도전해 볼까요?')+'</p><div class="result"><div><strong>'+sold+'개</strong><span>판매 성공</span></div><div><strong>'+waste+'개</strong><span>덜 익음 · 탐</span></div><div><strong>'+best+'개</strong><span>'+(record?'새 최고 기록!':'최고 기록')+'</span></div></div><p>총 매출 <b>'+(sold*1000).toLocaleString('ko-KR')+'원</b></p><button class="primary" id="restart">한 판 더 굽기</button><p class="note">틀에 남은 붕어빵은 판매 수에 포함되지 않아요.</p>');$('restart').onclick=start;
+}
+function tick(now){
+ if(running&&!paused&&now-lastTick>=50){lastTick=now;const left=Math.max(0,DURATION-(now-started));$('time').innerHTML=Math.ceil(left/1000)+'<span>초</span>';$('time').classList.toggle('urgent',left<=10000);if(left===0)finish();else slots.forEach(s=>renderSlot(s,now));}
+ requestAnimationFrame(tick);
+}
+$('pause').onclick=pause;document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&running&&!paused){pause();return}
+ if(e.key==='Tab'&&!$('overlay').hidden){const buttons=[...$('card').querySelectorAll('button')];if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('card'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+makeSlots();showModal('<div class="eyebrow">A WARM LITTLE CHALLENGE</div>'+fishMarkup.replace('class="fish"','class="fish hero-fish"')+'<h2 id="modalTitle">오늘부터<br>붕어빵 사장님!</h2><p>60초 동안 <b>20개</b>를 팔아 보세요.<br>노릇한 타이밍이 장사의 비결!</p><div class="instructions"><div><b>1</b><span>빈 틀을 눌러 반죽을 넣어요.</span></div><div><b>2</b><span>노릇해지면 눌러서 뒤집어요.</span></div><div><b>3</b><span>뒷면도 노릇해지면 눌러 꺼내요.</span></div></div><p class="note">각 면은 3초부터 노릇, 5초부터 타요.<br>게이지의 노란 구간을 노려 보세요.</p><button class="primary" id="start">가게 문 열기 <span aria-hidden="true">→</span></button><p class="note">터치 또는 마우스 · 키보드 Tab / Enter</p>');$('start').onclick=start;requestAnimationFrame(tick);
+</script>
+</body>
+</html>
