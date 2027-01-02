@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e4efec">
+<title>눈 오는 날 · Snow Day</title>
+<style>
+:root{--ink:#233e3b;--muted:#526c66;--snow:#fbfcf5;--mint:#e4efec;--orange:#f5a56d;--green:#31725c}
+*{box-sizing:border-box}body{margin:0;background:#c7d9d3;color:var(--ink);font-family:ui-rounded,"Malgun Gothic",system-ui,sans-serif}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #154d3e;outline-offset:5px}button:disabled{cursor:default}button,h1,p{margin:0}
+.game{max-width:480px;margin:auto;background:var(--mint);height:100svh;min-height:600px;max-height:980px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);box-shadow:0 0 90px #45695c26}
+header{padding:22px 25px 14px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:3px;font-weight:800}.brand svg{vertical-align:middle;margin-right:6px}.best{font-size:12px;color:var(--muted)}.best strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.heading{padding:0 25px 18px;display:flex;align-items:end;justify-content:space-between}h1{font-size:30px;letter-spacing:-1.7px}.edition{font-size:10px;letter-spacing:2px;color:var(--muted);padding-bottom:5px}.stats{margin:0 24px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #b7cec5;border-radius:18px;background:#f8fbf680;overflow:hidden}.stat{padding:12px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}.stat+.stat{border-left:1px solid #b7cec5}.stat label{font-size:12px;color:var(--muted)}.stat strong{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}.stat small{font-size:13px}.urgent{color:#ac402e}.time-track{height:3px;background:#ccded5;margin:12px 28px 0;border-radius:3px;overflow:hidden}#timeFill{height:100%;background:var(--green);transform-origin:left}
+.scene{position:relative;flex:1;min-height:230px}canvas{display:block;width:100%;height:100%}.scene-label{position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none}.pill{display:inline-block;background:#f9fbf4c9;border:1px solid #c4d8cc;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:700}.toast{position:absolute;top:56px;width:100%;text-align:center;font-weight:800;font-size:19px;color:#285641;pointer-events:none;text-shadow:0 2px 8px #fff;min-height:27px}.toast.fail{color:#a44130}
+.controls{position:relative;padding:7px 25px max(20px,env(safe-area-inset-bottom));background:var(--snow)}.steps{display:flex;gap:8px;justify-content:center;margin:0 0 13px}.step{font-size:11px;color:#60746a;padding:5px 10px;border-radius:20px;border:1px solid #d5ded4}.step.active{background:var(--ink);color:white;border-color:var(--ink)}.step.done{background:#d4e7d8;border-color:#b3cfbc;color:#275e43}.meter-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:var(--muted)}#sizeState{font-weight:800;color:var(--ink)}.meter{height:12px;position:relative;background:#e2e8dc;border-radius:10px;margin:0 0 15px}.zone{position:absolute;background:#99c9a4;top:0;height:100%;border-radius:5px}.needle{position:absolute;width:4px;height:20px;background:var(--ink);top:-4px;left:0;border-radius:3px;transform:translateX(-2px)}.hold{width:100%;min-height:66px;border:1px solid #d98651;border-radius:18px;background:var(--orange);color:#362f23;box-shadow:0 5px 0 #d58a55;display:flex;justify-content:center;align-items:center;gap:13px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}.hold strong{font-size:18px;display:block}.hold small{display:block;font-size:11px;margin-top:3px}.hold.pressed{transform:translateY(4px);box-shadow:0 1px 0 #d58a55;background:#f6b585}.hold:disabled{opacity:.65}.foot{margin-top:13px;text-align:center;font-size:11px;color:var(--muted)}
+.overlay{position:absolute;inset:0;z-index:5;background:#dce9e3c9;display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(5px)}.overlay[hidden]{display:none}.card{background:#fcfcf5;border:1px solid #fff;border-radius:28px;width:100%;padding:29px 24px;text-align:center;box-shadow:0 20px 70px #36574926}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green);font-weight:800}.card h2{font-size:33px;letter-spacing:-1.5px;margin:10px 0 12px}.card p{font-size:14px;line-height:1.8;color:var(--muted)}.mascot{height:126px;width:130px;margin:4px auto 10px}.rules{margin:20px 0;padding:15px 0;border-top:1px dashed #c9d7ca;border-bottom:1px dashed #c9d7ca;font-size:13px;line-height:1.9;color:var(--ink)}.start{border:0;border-radius:15px;background:var(--ink);color:white;min-height:56px;width:100%;font-size:16px;font-weight:700}.sub{font-size:11px!important;margin-top:12px!important}.result{font-size:56px;font-weight:900;margin:15px 0;color:var(--green);font-variant-numeric:tabular-nums}.result small{font-size:15px;margin-left:5px}.detail{display:flex;justify-content:center;gap:24px;margin:16px 0 24px;font-size:13px;color:var(--muted)}
+@media(min-width:600px){body{padding:24px}.game{height:calc(100svh - 48px);border-radius:30px;min-height:600px}}
+@media(max-height:720px){header{padding-top:12px;padding-bottom:8px}.heading{padding-bottom:10px}h1{font-size:25px}.stat{padding:8px 15px}.controls{padding-top:4px;padding-bottom:max(12px,env(safe-area-inset-bottom))}.steps{margin-bottom:8px}.hold{min-height:58px}.card{padding:20px}.mascot{height:95px}.card h2{font-size:28px}.rules{margin:12px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="game" aria-label="눈사람 쌓기 게임">
+ <header><div class="brand"><svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg>SNOW DAY</div><div class="best">최고 기록 <strong id="best">0</strong></div></header>
+ <div class="heading"><h1>눈 오는 날</h1><span class="edition">A LITTLE WINTER GAME</span></div>
+ <div class="stats"><div class="stat"><label>남은 시간</label><div><strong id="timer">60</strong><small> 초</small></div></div><div class="stat"><label>내 점수</label><strong id="score">0</strong></div></div>
+ <div class="time-track"><div id="timeFill"></div></div>
+ <div class="scene"><canvas id="canvas" aria-label="눈덩이가 굴러 눈사람으로 쌓이는 설원"></canvas><div class="scene-label"><span class="pill" id="sceneLabel">작은 눈덩이로 시작하는 겨울</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+ <section class="controls" aria-label="눈덩이 조작">
+ <div class="steps"><span class="step active">1 · 밑동</span><span class="step">2 · 몸통</span><span class="step">3 · 머리</span></div>
+ <div class="meter-label"><span id="guide">밑동은 큼직하게</span><span id="sizeState">초록 구간에서 놓기</span></div><div class="meter"><div class="zone" id="zone"></div><div class="needle" id="needle"></div></div>
+ <button class="hold" id="hold" disabled aria-label="누르고 있는 동안 눈덩이 키우기, 떼면 쌓기"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="17" r="10"/><path d="M15 13c4-4 10 3 5 6-4 3-8-4-4-5M3 10h5M1 16h4M4 22h4"/></svg><span><strong id="holdTitle">꾹 눌러 굴리기</strong><small id="holdSub">손을 떼면 눈덩이가 쌓여요</small></span></button>
+ <p class="foot">아래는 크게, 위는 작게 · 완성할수록 점수 UP</p>
+ </section>
+ <section class="overlay" id="overlay" aria-label="게임 안내"><div class="card" id="card">
+ <div class="eyebrow">ROLL · STACK · SMILE</div>
+ <svg class="mascot" viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="132" rx="52" ry="6" fill="#dde8dc"/><path d="M43 84L16 66m8 6-1-14m74 26 26-18m-9 7 1-14" stroke="#7f7760" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="106" r="29" fill="#e2ebe3"/><circle cx="68" cy="102" r="28" fill="white"/><circle cx="69" cy="72" r="23" fill="#fefefe"/><circle cx="69" cy="39" r="19" fill="white"/><path d="M51 53q18 8 36-1l1 9q-20 7-38-1zM77 59l10 1-1 24-10-3z" fill="#dd835e"/><path d="M51 24q1-19 19-19t18 19" fill="#36725e"/><rect x="48" y="21" width="42" height="8" rx="4" fill="#43856b"/><circle cx="70" cy="5" r="5" fill="#f3b780"/><circle cx="62" cy="37" r="2" fill="#28433a"/><circle cx="77" cy="37" r="2" fill="#28433a"/><path d="m69 40 13 4-13 3z" fill="#e99b4a"/><circle cx="69" cy="74" r="2.5" fill="#45645a"/><circle cx="69" cy="88" r="2.5" fill="#45645a"/></svg>
+ <h2>우리, 눈사람 만들까?</h2><p>꾹 눌러 굴리고, 손을 떼어 쌓아요.<br>눈덩이 세 개면 겨울 친구 완성!</p>
+ <div class="rules">초록 구간에서 놓으면 안정적으로 쌓여요.<br>위가 너무 크거나 작으면 와르르!<br><strong>60초 동안 1,000점에 도전하세요.</strong></div>
+ <button class="start" id="start">눈 굴리러 가기 <span aria-hidden="true">↗</span></button><p class="sub">터치 · 마우스 · 스페이스 키로 플레이</p>
+ </div></section>
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MIN=12, MAX=64, RATE=24, GOAL=1000;
+let W=480,H=400,dpr=1,state='intro',stack=[],ball=null,particles=[],completed=0,score=0,combo=0,best=0;
+let deadline=0,heldAt=0,holding=false,activePointer=null,phaseAt=0,toastUntil=0,last=performance.now(),now=last;
+let fall=null,finished=false;
+try{best=Math.max(0,Number(localStorage.getItem('snow-day-best-v1'))||0)}catch{}
+$('best').textContent=best;
+const flakes=Array.from({length:38},()=>({x:Math.random(),y:Math.random(),s:1+Math.random()*2,v:7+Math.random()*12}));
+function resize(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(canvas);
+function range(){return stack.length?[stack.at(-1).r*.50,stack.at(-1).r*.83]:[45,61]}
+function radius(t){return Math.min(MAX,MIN+Math.max(0,t-heldAt)/1000*RATE)}
+function notify(message,fail=false){$('toast').textContent=message;$('toast').classList.toggle('fail',fail);toastUntil=performance.now()+1600}
+function ui(){
+ const n=stack.length,[lo,hi]=range();
+ document.querySelectorAll('.step').forEach((e,i)=>{e.classList.toggle('active',i===n);e.classList.toggle('done',i<n)});
+ $('guide').textContent=['밑동은 큼직하게','밑동보다 작게 굴려요','마지막은 작은 머리'][Math.min(n,2)];
+ $('zone').style.left=((lo-MIN)/(MAX-MIN)*100)+'%';$('zone').style.width=((hi-lo)/(MAX-MIN)*100)+'%';
+ $('sceneLabel').textContent=combo>1?`${combo}연속 완성 · 보너스 +${Math.min(combo-1,5)*20}점`:`${completed}명 완성 · 목표 ${GOAL.toLocaleString()}점`;
+ $('score').textContent=score;
+}
+function resetBall(){ball=null;holding=false;activePointer=null;$('hold').classList.remove('pressed');$('needle').style.left='0%';$('sizeState').textContent='초록 구간에서 놓기';$('holdTitle').textContent='꾹 눌러 굴리기';$('holdSub').textContent='손을 떼면 눈덩이가 쌓여요'}
+function start(){stack=[];particles=[];score=0;combo=0;completed=0;finished=false;fall=null;resetBall();state='ready';deadline=performance.now()+60000;$('timer').textContent='60';$('timeFill').style.transform='scaleX(1)';$('overlay').hidden=true;$('hold').disabled=false;$('toast').textContent='';$('timer').classList.remove('urgent');ui();$('hold').focus({preventScroll:true})}
+function begin(){const t=performance.now();if(state!=='ready'||holding)return;if(t>=deadline){end();return}holding=true;heldAt=t;ball={r:MIN};$('hold').classList.add('pressed');$('holdTitle').textContent='굴러굴러, 커지는 중';$('holdSub').textContent='초록 구간에 들어오면 손을 떼세요'}
+function release(cancel=false){
+ if(!holding)return;const t=performance.now(),r=radius(t);resetBall();
+ if(t>=deadline){end();return}if(cancel)return;
+ const [lo,hi]=range();let y=350-r;
+ if(stack.length){const b=stack.at(-1);y=b.y-b.r-r+5}
+ fall={r,x:200,y,startY:y-75,valid:r>=lo&&r<=hi,quality:Math.max(0,1-Math.abs(r-(lo+hi)/2)/((hi-lo)/2))};
+ state='dropping';phaseAt=t;$('hold').disabled=true;
+}
+function burst(x,y,count,color){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,v=30+Math.random()*130;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:1,color})}}
+function land(t){
+ stack.push(fall);const valid=fall.valid;fall=null;
+ if(!valid){state='collapse';phaseAt=t;combo=0;stack.forEach((b,i)=>{b.vx=(i%2?1:-1)*(65+i*30);b.vy=-50-i*35});burst(200,stack.at(-1).y,24,'#ffffff');notify('와르르! 초록 구간을 노려요',true);return}
+ burst(200,stack.at(-1).y,12,'#ffffff');
+ if(stack.length===3){
+  completed++;combo++;const quality=stack.reduce((s,b)=>s+b.quality,0)/3;
+  const points=100+Math.round(quality*100)+Math.min(combo-1,5)*20;score+=points;
+  state='celebrate';phaseAt=t;notify(`${quality>.78?'완벽한 균형!':'눈사람 완성!'} +${points}`);burst(200,170,30,'#e6a373');
+ }else{state='ready';$('hold').disabled=false;notify(stack.length===1?'좋아요! 이제 몸통을 만들어요':'마지막, 머리를 올려요')}
+ ui();
+}
+function end(){
+ if(finished)return;finished=true;resetBall();state='over';$('hold').disabled=true;
+ const newBest=score>best;best=Math.max(best,score);try{localStorage.setItem('snow-day-best-v1',String(best))}catch{}
+ $('best').textContent=best;$('timer').textContent='0';$('timeFill').style.transform='scaleX(0)';
+ $('card').innerHTML=`<div class="eyebrow">${score>=GOAL?'WINTER MISSION COMPLETE':'A LOVELY SNOW DAY'}</div><h2>${score>=GOAL?'눈사람 장인, 승리!':'겨울 친구들을 만들었어요'}</h2><p>${newBest?'새로운 최고 기록이에요!':score>=GOAL?'1,000점 도전 성공! 다음 기록에도 도전해요.':'다음에는 1,000점에 도전해 보세요.'}</p><div class="result">${score.toLocaleString()}<small>점</small></div><div class="detail"><span>완성 <strong>${completed}명</strong></span><span>최고 <strong>${best.toLocaleString()}점</strong></span></div><div class="rules">밑동 → 몸통 → 머리 순서로 작게!<br>초록 구간의 가운데에 맞추면 보너스 점수.</div><button class="start" id="restart">한 번 더 굴리기 ↗</button>`;
+ $('overlay').hidden=false;$('restart').onclick=start;$('restart').focus({preventScroll:true});
+}
+function circle(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
+function line(points,color,width){ctx.beginPath();ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
+function snowball(x,y,r,rotation=0){
+ ctx.save();ctx.translate(x,y);ctx.rotate(rotation);const g=ctx.createRadialGradient(-r*.35,-r*.4,0,0,0,r);g.addColorStop(0,'#fff');g.addColorStop(.73,'#f8fcf8');g.addColorStop(1,'#d6e5dc');circle(0,0,r,g);
+ ctx.strokeStyle='#bfd3c8';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();
+ for(let i=0;i<6;i++){const a=i*2.4;circle(Math.cos(a)*r*.65,Math.sin(a)*r*.65,1.1,'#c9ddd1')}
+ ctx.strokeStyle='#dfebe3';ctx.lineWidth=2;ctx.beginPath();ctx.arc(-r*.12,-r*.08,r*.5,-2.8,-1);ctx.stroke();ctx.restore();
+}
+function decorate(balls){
+ const body=balls[1],head=balls[2];if(!head)return;
+ const x=head.x,y=head.y,r=head.r;
+ line([[body.x-body.r*.8,body.y],[body.x-body.r-24,body.y-19],[body.x-body.r-34,body.y-29]],'#85735b',3);
+ line([[body.x+body.r*.8,body.y],[body.x+body.r+24,body.y-19],[body.x+body.r+34,body.y-29]],'#85735b',3);
+ line([[body.x-body.r-23,body.y-19],[body.x-body.r-21,body.y-32]],'#85735b',3);
+ line([[body.x+body.r+23,body.y-19],[body.x+body.r+21,body.y-32]],'#85735b',3);
+ circle(x-r*.3,y-r*.1,2,'#29443b');circle(x+r*.3,y-r*.1,2,'#29443b');
+ ctx.fillStyle='#e5934b';ctx.beginPath();ctx.moveTo(x,y+1);ctx.lineTo(x+r*.65,y+5);ctx.lineTo(x,y+8);ctx.fill();
+ circle(x-r*.5,y+r*.25,3,'#efc2aa');
+ line([[x-r*.75,y+r*.74],[x,y+r*.84],[x+r*.75,y+r*.74]],'#d47f5a',8);
+ line([[x+r*.45,y+r*.85],[x+r*.53,y+r*1.8]],'#d47f5a',7);
+ circle(x,y-r*.83,r*.8,'#3e7962');ctx.fillStyle='#3e7962';ctx.fillRect(x-r*.8,y-r*.85,r*1.6,r*.35);
+ line([[x-r*.94,y-r*.63],[x+r*.94,y-r*.63]],'#5a9375',7);circle(x,y-r*1.65,5,'#f3b680');
+ circle(body.x,body.y+1,2.5,'#48685a');circle(body.x,body.y+body.r*.5,2.5,'#48685a');
+}
+function tree(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);line([[0,0],[0,-60]],'#a1b8a8',5);for(let i=0;i<3;i++){const yy=-75+i*21;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(25+i*5,yy+39);ctx.lineTo(-25-i*5,yy+39);ctx.fillStyle=i%2?'#b5ccbc':'#c4d7c8';ctx.fill()}ctx.restore()}
+function draw(t,dt){
+ ctx.clearRect(0,0,W,H);const scale=Math.min(W/400,H/390);ctx.save();ctx.translate(W/2-200*scale,H-390*scale);ctx.scale(scale,scale);
+ circle(320,85,30,'#f4f5dc');tree(37,290,1.2);tree(363,286,.85);tree(325,305,.6);tree(85,307,.55);
+ ctx.fillStyle='#f4f8ee';ctx.beginPath();ctx.ellipse(200,410,340,110,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fcfcf5';ctx.beginPath();ctx.ellipse(160,447,360,119,0,0,Math.PI*2);ctx.fill();
+ for(const f of flakes){if(!reduced)f.y=(f.y+dt*f.v/390)%1;circle(f.x*400,f.y*380,f.s,'#ffffffb8')}
+ ctx.fillStyle='#ccddd080';ctx.beginPath();ctx.ellipse(200,354,80,10,0,0,Math.PI*2);ctx.fill();
+ if(state==='intro'){const demo=[{x:200,y:297,r:53},{x:200,y:215,r:36},{x:200,y:160,r:24}];demo.forEach(b=>snowball(b.x,b.y,b.r));decorate(demo)}
+ if(!stack.length&&state==='ready'&&!holding){ctx.setLineDash([4,7]);ctx.strokeStyle='#a9c4b1';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(200,298,52,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#6b8877';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('여기에 첫 눈덩이를!',200,301)}
+ stack.forEach(b=>snowball(b.x,b.y,b.r));if(state==='celebrate'||(state==='over'&&stack.length===3))decorate(stack);
+ if(fall){const p=Math.min(1,(t-phaseAt)/260);snowball(fall.x,fall.startY+(fall.y-fall.startY)*p*p,fall.r)}
+ if(holding&&ball){const r=radius(t);ball.r=r;const x=reduced?200:200+Math.sin((t-heldAt)/500)*53;snowball(x,350-r,r,reduced?0:(t-heldAt)/350);if(!reduced&&Math.random()<.3)burst(x-r,345,1,'#fff')}
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=200*dt;p.life-=dt*1.5;ctx.globalAlpha=Math.max(0,p.life);circle(p.x,p.y,3,p.color)});ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);ctx.restore();
+}
+function frame(t){
+ now=t;const dt=Math.min((t-last)/1000,.04);last=t;
+ if(!['intro','over'].includes(state)){
+  const remaining=Math.max(0,deadline-t);$('timer').textContent=Math.ceil(remaining/1000);$('timer').classList.toggle('urgent',remaining<=10000);$('timeFill').style.transform=`scaleX(${remaining/60000})`;
+  if(remaining===0)end();
+  else if(state==='dropping'&&t-phaseAt>=260)land(t);
+  else if(state==='collapse'){
+   stack.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=500*dt});
+   if(t-phaseAt>850){stack=[];state='ready';$('hold').disabled=false;ui()}
+  }else if(state==='celebrate'&&t-phaseAt>900){stack=[];state='ready';$('hold').disabled=false;ui()}
+  if(holding){const r=radius(t),[lo,hi]=range();$('needle').style.left=((r-MIN)/(MAX-MIN)*100)+'%';$('sizeState').textContent=r<lo?'조금 더 크게':r>hi?'너무 커요!':'지금 놓으세요!'}
+ }
+ if(toastUntil&&t>toastUntil){$('toast').textContent='';toastUntil=0}
+ draw(t,dt);requestAnimationFrame(frame);
+}
+$('start').onclick=start;
+$('hold').addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||holding||state!=='ready')return;e.preventDefault();begin();if(holding){activePointer=e.pointerId;$('hold').setPointerCapture(e.pointerId)}});
+$('hold').addEventListener('pointerup',e=>{if(e.pointerId===activePointer)release()});
+$('hold').addEventListener('pointercancel',e=>{if(e.pointerId===activePointer)release(true)});
+$('hold').addEventListener('lostpointercapture',()=>{if(holding&&activePointer!==null)release(true)});
+$('hold').addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('overlay').hidden){e.preventDefault();if(!e.repeat)begin()}});
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&$('overlay').hidden){e.preventDefault();if(activePointer===null)release()}});
+window.addEventListener('blur',()=>release(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)release(true)});
+resize();ui();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
